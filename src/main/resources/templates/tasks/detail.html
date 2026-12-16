@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${task.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <p><a th:href="@{/tasks}">&larr; All tasks</a></p>
+    <p class="flash" th:if="${message}" th:text="${message}"></p>
+    <h1 th:text="${task.title}">Title</h1>
+    <p>
+        <span class="badge" th:classappend="'p-' + ${task.priority.name().toLowerCase()}"
+              th:text="${task.priority}">MEDIUM</span>
+        <span class="badge" th:text="${task.status}">TODO</span>
+        <span class="due" th:if="${task.dueDate}" th:text="'due ' + ${task.dueDate}">due</span>
+        <span class="overdue" th:if="${task.overdue}">overdue</span>
+    </p>
+    <p th:text="${task.description} ?: 'No description.'">Description</p>
+    <p class="muted">
+        Created <span th:text="${#temporals.format(task.createdAt, 'yyyy-MM-dd HH:mm')}">-</span>,
+        updated <span th:text="${#temporals.format(task.updatedAt, 'yyyy-MM-dd HH:mm')}">-</span>
+    </p>
+    <div class="actions">
+        <a class="btn btn-primary" th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+        <form method="post" th:action="@{/tasks/{id}/toggle(id=${task.id})}">
+            <button class="btn" type="submit"
+                    th:text="${task.status.name() == 'DONE'} ? 'Reopen' : 'Mark done'">Mark done</button>
+        </form>
+        <form method="post" th:action="@{/tasks/{id}/delete(id=${task.id})}"
+              onsubmit="return confirm('Delete this task?')">
+            <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

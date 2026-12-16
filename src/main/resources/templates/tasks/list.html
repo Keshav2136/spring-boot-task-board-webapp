@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tasks')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Tasks</h1>
+    <p class="flash" th:if="${message}" th:text="${message}"></p>
+
+    <form class="filters" method="get" th:action="@{/tasks}">
+        <input type="search" name="q" placeholder="Search title or description" th:value="${q}">
+        <select name="status">
+            <option value="">Any status</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                    th:selected="${status == s}"></option>
+        </select>
+        <select name="priority">
+            <option value="">Any priority</option>
+            <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}"
+                    th:selected="${priority == p}"></option>
+        </select>
+        <button class="btn" type="submit">Filter</button>
+        <a class="btn" th:href="@{/tasks}">Clear</a>
+    </form>
+
+    <p th:if="${#lists.isEmpty(tasks)}">No tasks match. <a th:href="@{/tasks/new}">Create one</a>.</p>
+
+    <table class="table" th:unless="${#lists.isEmpty(tasks)}">
+        <thead>
+        <tr><th>Title</th><th>Priority</th><th>Status</th><th>Due</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasks}" th:classappend="${task.status.name() == 'DONE'} ? 'done'">
+            <td><a th:href="@{/tasks/{id}(id=${task.id})}" th:text="${task.title}">Title</a></td>
+            <td><span class="badge" th:classappend="'p-' + ${task.priority.name().toLowerCase()}"
+                      th:text="${task.priority}">MEDIUM</span></td>
+            <td th:text="${task.status}">TODO</td>
+            <td>
+                <span th:text="${task.dueDate} ?: '-'">-</span>
+                <span class="overdue" th:if="${task.overdue}">overdue</span>
+            </td>
+            <td class="actions">
+                <form method="post" th:action="@{/tasks/{id}/toggle(id=${task.id})}">
+                    <button class="btn btn-small" type="submit"
+                            th:text="${task.status.name() == 'DONE'} ? 'Reopen' : 'Mark done'">Mark done</button>
+                </form>
+                <a class="btn btn-small" th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

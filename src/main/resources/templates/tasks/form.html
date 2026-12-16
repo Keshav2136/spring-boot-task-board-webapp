@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${task} ? 'Edit task' : 'New task')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container narrow">
+    <h1 th:text="${task} ? 'Edit task' : 'New task'">New task</h1>
+
+    <form method="post" th:object="${form}"
+          th:action="${task} ? @{/tasks/{id}/edit(id=${task.id})} : @{/tasks}">
+        <label>
+            Title *
+            <input type="text" th:field="*{title}" maxlength="120" required autofocus>
+            <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </label>
+        <label>
+            Description
+            <textarea th:field="*{description}" rows="4" maxlength="1000"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </label>
+        <div class="row">
+            <label>
+                Priority
+                <select th:field="*{priority}">
+                    <option th:each="p : ${priorities}" th:value="${p}" th:text="${p}"></option>
+                </select>
+            </label>
+            <label>
+                Status
+                <select th:field="*{status}">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+                </select>
+            </label>
+            <label>
+                Due date
+                <input type="date" th:field="*{dueDate}">
+            </label>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit"
+                    th:text="${task} ? 'Save changes' : 'Create task'">Create task</button>
+            <a class="btn" th:href="@{/tasks}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
