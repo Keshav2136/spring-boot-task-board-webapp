@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | Task Board'">Task Board</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/}">Task Board</a>
+    <nav>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/tasks}">All tasks</a>
+        <a class="btn btn-primary" th:href="@{/tasks/new}">+ New task</a>
+    </nav>
+</header>
+<footer th:fragment="footer" class="footer">
+    <p>Spring Boot + Thymeleaf web application. Tasks persist in a local H2 database file.
+       JSON API at <a th:href="@{/api/tasks}">/api/tasks</a>.</p>
+</footer>
+</body>
+</html>
