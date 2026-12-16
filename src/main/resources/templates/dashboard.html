@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="container">
+    <h1>Dashboard</h1>
+    <p class="flash" th:if="${message}" th:text="${message}"></p>
+
+    <section class="cards">
+        <div class="card"><span class="num" th:text="${stats.total}">0</span><span>Total tasks</span></div>
+        <div class="card"><span class="num" th:text="${stats.open}">0</span><span>Open</span></div>
+        <div class="card"><span class="num" th:text="${stats.inProgress}">0</span><span>In progress</span></div>
+        <div class="card"><span class="num" th:text="${stats.done}">0</span><span>Done</span></div>
+        <div class="card warn"><span class="num" th:text="${stats.overdue}">0</span><span>Overdue</span></div>
+    </section>
+
+    <h2>Up next</h2>
+    <p th:if="${#lists.isEmpty(tasks)}">No tasks yet. <a th:href="@{/tasks/new}">Create the first one</a>.</p>
+    <ul class="task-list">
+        <li th:each="task : ${tasks}" th:classappend="${task.status.name() == 'DONE'} ? 'done'">
+            <a th:href="@{/tasks/{id}(id=${task.id})}" th:text="${task.title}">Title</a>
+            <span class="badge" th:classappend="'p-' + ${task.priority.name().toLowerCase()}"
+                  th:text="${task.priority}">MEDIUM</span>
+            <span class="badge" th:text="${task.status}">TODO</span>
+            <span class="due" th:if="${task.dueDate}" th:text="'due ' + ${task.dueDate}">due</span>
+            <span class="overdue" th:if="${task.overdue}">overdue</span>
+        </li>
+    </ul>
+    <p><a class="btn" th:href="@{/tasks}">See all tasks</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
