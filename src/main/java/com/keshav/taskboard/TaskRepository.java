@@ -1,0 +1,7 @@
+package com.keshav.taskboard;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TaskRepository extends JpaRepository<Task, Long> {
+    long countByStatus(Task.Status status);
+}
